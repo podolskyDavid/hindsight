@@ -1,7 +1,9 @@
 import asyncio
 import logging
+from typing import TYPE_CHECKING
 
-from pg0 import Pg0
+if TYPE_CHECKING:
+    from pg0 import Pg0
 
 logger = logging.getLogger(__name__)
 
@@ -29,8 +31,15 @@ class EmbeddedPostgres:
         self.name = name
         self._pg0: Pg0 | None = None
 
-    def _get_pg0(self) -> Pg0:
+    def _get_pg0(self) -> "Pg0":
         if self._pg0 is None:
+            try:
+                from pg0 import Pg0
+            except ImportError:
+                raise ImportError(
+                    "pg0-embedded is required for embedded PostgreSQL. "
+                    "Install it with: pip install hindsight-api[pg0]"
+                )
             kwargs = {
                 "name": self.name,
                 "username": self.username,

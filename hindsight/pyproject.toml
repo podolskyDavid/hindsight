@@ -20,6 +20,19 @@ hindsight-client = { workspace = true }
 hindsight-embed = { workspace = true }
 
 [project.optional-dependencies]
+# Pass-through extras from hindsight-api
+openai = ["hindsight-api[openai]"]
+anthropic = ["hindsight-api[anthropic]"]
+gemini = ["hindsight-api[gemini]"]
+cohere = ["hindsight-api[cohere]"]
+litellm = ["hindsight-api[litellm]"]
+local-ml = ["hindsight-api[local-ml]"]
+mlx = ["hindsight-api[mlx]"]
+observability = ["hindsight-api[observability]"]
+pg0 = ["hindsight-api[pg0]"]
+markitdown = ["hindsight-api[markitdown]"]
+storage = ["hindsight-api[storage]"]
+all = ["hindsight-api[all]"]
 test = [
     "pytest>=7.0.0",
     "pytest-asyncio>=0.21.0",
